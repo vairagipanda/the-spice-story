@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Warm, appetizing Light Mode palette */
+:root {
+  --bg-canvas: 255 250 245;     /* #FFFAF5 warm cream ivory */
+  --bg-panel: 247 239 230;      /* #F7EFE6 toasted almond */
+  --bg-card: 255 255 255;       /* #FFFFFF crisp card */
+  --bg-card-hover: 255 245 237; /* #FFF5ED peach blush */
+  --border-line: 235 220 206;   /* #EBDCED warm sand border */
+  --text-primary: 28 19 15;     /* #1C130F rich espresso */
+  --text-muted: 102 82 72;      /* #665248 warm cocoa */
+  --text-soft: 145 124 112;     /* #917C70 cinnamon gray */
+  --brand: 232 69 34;           /* #E84522 juicy chili coral */
+  --brand-hover: 214 52 18;     /* #D63412 richer chili */
+  --brand-deep: 181 34 16;      /* #B52210 deep crimson */
+  color-scheme: light;
+}
+
+/* Rich Obsidian Dark Mode palette */
+.dark {
+  --bg-canvas: 13 13 13;        /* #0D0D0D obsidian */
+  --bg-panel: 19 17 16;         /* #131110 warm charcoal */
+  --bg-card: 25 23 22;          /* #191716 smoky card */
+  --bg-card-hover: 34 30 28;    /* #221E1C roasted lift */
+  --border-line: 44 38 35;      /* #2C2623 subtle ember line */
+  --text-primary: 255 252 248;  /* #FFFCF8 warm white */
+  --text-muted: 184 170 162;    /* #B8AAA2 muted stone */
+  --text-soft: 130 118 111;     /* #82766F soft ash */
+  --brand: 255 91 55;           /* #FF5B37 logo chili coral */
+  --brand-hover: 255 114 82;    /* #FF7252 glowing coral */
+  --brand-deep: 214 23 2;       /* #D61702 logo crimson */
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: rgb(var(--bg-canvas));
+  }
+
+  body {
+    @apply bg-canvas text-ink font-body antialiased transition-colors duration-300;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgb(var(--brand) / 0.28);
+    color: rgb(var(--text-primary));
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--bg-canvas));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--border-line));
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--brand));
+  }
+}
+
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .safe-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+  .shadow-food {
+    box-shadow: 0 18px 42px -12px rgba(28, 19, 15, 0.14);
+  }
+  .dark .shadow-food {
+    box-shadow: 0 22px 50px -14px rgba(0, 0, 0, 0.65);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
